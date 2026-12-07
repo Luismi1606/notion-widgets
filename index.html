@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Time Progress Bars — Life OS Widget</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --border: #e8e0d5;
+      --text: #231f1d;
+      --muted: #7a7169;
+      --bar-bg: #efe9e0;
+      --accent: #d97742;
+      --accent-soft: rgba(217, 119, 66, 0.14);
+      --radius: 16px;
+    }
+
+    [data-theme="nordic-dark"] {
+      --bg: #12151a;
+      --card: #191d24;
+      --border: #282e3a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --bar-bg: #252b36;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.16);
+    }
+
+    [data-theme="botanical-green"] {
+      --bg: #f3f7f4;
+      --card: #ffffff;
+      --border: #d7e5db;
+      --text: #18281e;
+      --muted: #5c7364;
+      --bar-bg: #e3eee6;
+      --accent: #2f7d57;
+      --accent-soft: rgba(47, 125, 87, 0.14);
+    }
+
+    [data-theme="minimal-light"] {
+      --bg: #ffffff;
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --bar-bg: #f3f4f6;
+      --accent: #111827;
+      --accent-soft: rgba(17, 24, 39, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .widget {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .theme-select,
+    .toggle-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--bar-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 10px;
+      cursor: pointer;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .toggle-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .bars {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13px;
+    }
+
+    .bar-label {
+      font-weight: 600;
+    }
+
+    .bar-detail {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-pct {
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .track {
+      width: 100%;
+      height: 10px;
+      background: var(--bar-bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+    }
+
+    .footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer a:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <main class="widget" id="widget">
+    <div class="header">
+      <div class="title-wrap">
+        <h1 class="title">Time Progress</h1>
+        <p class="subtitle" id="date-readout">Loading date...</p>
+      </div>
+      <div class="controls">
+        <select class="theme-select" id="theme-select" aria-label="Theme">
+          <option value="cozy-warm">Cozy Warm</option>
+          <option value="nordic-dark">Nordic Dark</option>
+          <option value="botanical-green">Botanical</option>
+          <option value="minimal-light">Minimal</option>
+        </select>
+        <button class="toggle-btn" id="precision-btn" title="Toggle exact decimals">
+          .00%
+        </button>
+      </div>
+    </div>
+
+    <section class="bars">
+      <div class="bar-item">
+        <div class="bar-meta">
+          <span class="bar-label">Year (<span id="year-num"></span>)</span>
+          <span class="bar-detail" id="year-detail"></span>
+          <span class="bar-pct" id="year-pct">0%</span>
+        </div>
+        <div class="track"><div class="fill" id="year-fill"></div></div>
+      </div>
+
+      <div class="bar-item">
+        <div class="bar-meta">
+          <span class="bar-label">Month (<span id="month-name"></span>)</span>
+          <span class="bar-detail" id="month-detail"></span>
+          <span class="bar-pct" id="month-pct">0%</span>
+        </div>
+        <div class="track"><div class="fill" id="month-fill"></div></div>
+      </div>
+
+      <div class="bar-item">
+        <div class="bar-meta">
+          <span class="bar-label">Week</span>
+          <span class="bar-detail" id="week-detail"></span>
+          <span class="bar-pct" id="week-pct">0%</span>
+        </div>
+        <div class="track"><div class="fill" id="week-fill"></div></div>
+      </div>
+
+      <div class="bar-item">
+        <div class="bar-meta">
+          <span class="bar-label">Today</span>
+          <span class="bar-detail" id="day-detail"></span>
+          <span class="bar-pct" id="day-pct">0%</span>
+        </div>
+        <div class="track"><div class="fill" id="day-fill"></div></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Life OS • Free Widget</span>
+      <a href="#" id="pro-link" onclick="return false;">Full Habit Pack →</a>
+    </footer>
+  </main>
+
+  <script>
+    const STORAGE_THEME_KEY = "life_os_time_bar_theme_v1";
+    const STORAGE_DECIMALS_KEY = "life_os_time_bar_decimals_v1";
+
+    const themeSelect = document.getElementById("theme-select");
+    const precisionBtn = document.getElementById("precision-btn");
+
+    let showDecimals = localStorage.getItem(STORAGE_DECIMALS_KEY) === "true";
+    const savedTheme = localStorage.getItem(STORAGE_THEME_KEY) || "cozy-warm";
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      themeSelect.value = theme;
+      localStorage.setItem(STORAGE_THEME_KEY, theme);
+    }
+
+    function updatePrecisionUI() {
+      precisionBtn.classList.toggle("active", showDecimals);
+      localStorage.setItem(STORAGE_DECIMALS_KEY, String(showDecimals));
+      renderProgress();
+    }
+
+    themeSelect.addEventListener("change", (e) => applyTheme(e.target.value));
+    precisionBtn.addEventListener("click", () => {
+      showDecimals = !showDecimals;
+      updatePrecisionUI();
+    });
+
+    function formatPct(ratio) {
+      const clamped = Math.max(0, Math.min(1, ratio));
+      const pct = clamped * 100;
+      return showDecimals ? `${pct.toFixed(2)}%` : `${Math.round(pct)}%`;
+    }
+
+    function isLeapYear(year) {
+      return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+    }
+
+    function renderProgress() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth();
+
+      // Date header in US English
+      document.getElementById("date-readout").textContent = now.toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+      });
+
+      // Year progress
+      const startOfYear = new Date(year, 0, 1, 0, 0, 0, 0);
+      const endOfYear = new Date(year + 1, 0, 1, 0, 0, 0, 0);
+      const yearRatio = (now - startOfYear) / (endOfYear - startOfYear);
+      const totalDaysInYear = isLeapYear(year) ? 366 : 365;
+      const dayOfYear = Math.min(
+        totalDaysInYear,
+        Math.floor((now - startOfYear) / (1000 * 60 * 60 * 24)) + 1
+      );
+
+      document.getElementById("year-num").textContent = year;
+      document.getElementById("year-detail").textContent = `Day ${dayOfYear}/${totalDaysInYear}`;
+      document.getElementById("year-pct").textContent = formatPct(yearRatio);
+      document.getElementById("year-fill").style.width = `${(yearRatio * 100).toFixed(2)}%`;
+
+      // Month progress
+      const startOfMonth = new Date(year, month, 1, 0, 0, 0, 0);
+      const endOfMonth = new Date(year, month + 1, 1, 0, 0, 0, 0);
+      const monthRatio = (now - startOfMonth) / (endOfMonth - startOfMonth);
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const currentDay = now.getDate();
+
+      document.getElementById("month-name").textContent = now.toLocaleDateString("en-US", {
+        month: "short"
+      });
+      document.getElementById("month-detail").textContent = `Day ${currentDay}/${daysInMonth}`;
+      document.getElementById("month-pct").textContent = formatPct(monthRatio);
+      document.getElementById("month-fill").style.width = `${(monthRatio * 100).toFixed(2)}%`;
+
+      // Week progress (Monday start)
+      const dayIndexMon0 = (now.getDay() + 6) % 7;
+      const startOfWeek = new Date(year, month, now.getDate() - dayIndexMon0, 0, 0, 0, 0);
+      const endOfWeek = new Date(year, month, now.getDate() - dayIndexMon0 + 7, 0, 0, 0, 0);
+      const weekRatio = (now - startOfWeek) / (endOfWeek - startOfWeek);
+
+      document.getElementById("week-detail").textContent = `Day ${dayIndexMon0 + 1}/7`;
+      document.getElementById("week-pct").textContent = formatPct(weekRatio);
+      document.getElementById("week-fill").style.width = `${(weekRatio * 100).toFixed(2)}%`;
+
+      // Day progress
+      const startOfDay = new Date(year, month, now.getDate(), 0, 0, 0, 0);
+      const endOfDay = new Date(year, month, now.getDate() + 1, 0, 0, 0, 0);
+      const dayRatio = (now - startOfDay) / (endOfDay - startOfDay);
+      const hoursLeft = Math.max(0, ((endOfDay - now) / (1000 * 60 * 60)).toFixed(1));
+
+      document.getElementById("day-detail").textContent = `${hoursLeft}h left`;
+      document.getElementById("day-pct").textContent = formatPct(dayRatio);
+      document.getElementById("day-fill").style.width = `${(dayRatio * 100).toFixed(2)}%`;
+    }
+
+    applyTheme(savedTheme);
+    updatePrecisionUI();
+    setInterval(renderProgress, 1000);
+  </script>
+</body>
+</html>
