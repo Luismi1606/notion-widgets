@@ -16,10 +16,9 @@
       --cell-empty: #ebe5dc;
       --cell-future: #f5f1eb;
       --accent: #d97742;
-      --accent-soft: rgba(217, 119, 66, 0.14);
       --accent-text: #ffffff;
-      --shadow: 0 10px 30px rgba(35, 31, 29, 0.05);
-      --radius: 18px;
+      --shadow: 0 8px 24px rgba(35, 31, 29, 0.05);
+      --radius: 16px;
     }
 
     [data-theme="nordic-dark"] {
@@ -33,9 +32,8 @@
       --cell-empty: #27303e;
       --cell-future: #1c222c;
       --accent: #60a5fa;
-      --accent-soft: rgba(96, 165, 250, 0.16);
       --accent-text: #0b1120;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
 
     [data-theme="botanical-green"] {
@@ -49,9 +47,8 @@
       --cell-empty: #dce8df;
       --cell-future: #eff5f0;
       --accent: #2f7d57;
-      --accent-soft: rgba(47, 125, 87, 0.14);
       --accent-text: #ffffff;
-      --shadow: 0 10px 30px rgba(22, 38, 28, 0.05);
+      --shadow: 0 8px 24px rgba(22, 38, 28, 0.05);
     }
 
     [data-theme="minimal-light"] {
@@ -65,9 +62,8 @@
       --cell-empty: #e5e7eb;
       --cell-future: #f4f4f5;
       --accent: #111827;
-      --accent-soft: rgba(17, 24, 39, 0.09);
       --accent-text: #ffffff;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
     }
 
     * {
@@ -83,9 +79,9 @@
       color: var(--text);
       min-height: 100vh;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      padding: 14px;
+      padding: 8px;
       transition: background 0.25s ease, color 0.25s ease;
     }
 
@@ -95,7 +91,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 14px;
       box-shadow: var(--shadow);
       transition: background 0.25s ease, border-color 0.25s ease;
     }
@@ -105,20 +101,20 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 6px;
+      margin-bottom: 10px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       min-width: 0;
     }
 
     .brand-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--habit-accent, var(--accent));
       flex-shrink: 0;
@@ -134,7 +130,7 @@
     .top-controls {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
@@ -147,19 +143,18 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 999px;
-      height: 30px;
-      padding: 0 10px;
+      height: 28px;
+      padding: 0 9px;
       cursor: pointer;
       outline: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
       transition: all 0.18s ease;
     }
 
     .icon-btn {
-      padding: 0 9px;
+      padding: 0 8px;
     }
 
     .icon-btn:hover,
@@ -173,13 +168,34 @@
       color: var(--accent-text);
     }
 
-    /* Habit Tabs */
+    /* Habit Tabs with scroll fade */
+    .tabs-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .tabs-wrap::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 28px;
+      height: calc(100% - 2px);
+      background: linear-gradient(to right, transparent, var(--card) 85%);
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .tabs-wrap.at-end::after {
+      opacity: 0;
+    }
+
     .tabs {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 12px;
+      padding-bottom: 2px;
+      padding-right: 18px;
       scrollbar-width: none;
     }
 
@@ -189,18 +205,18 @@
 
     .tab {
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--muted);
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 6px 11px;
+      padding: 5px 10px;
       cursor: pointer;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       transition: all 0.18s ease;
       flex-shrink: 0;
     }
@@ -217,8 +233,8 @@
     }
 
     .tab-status {
-      width: 7px;
-      height: 7px;
+      width: 6.5px;
+      height: 6.5px;
       border-radius: 50%;
       background: var(--border);
       transition: background 0.2s ease;
@@ -233,8 +249,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .hero-info {
@@ -242,7 +258,7 @@
     }
 
     .hero-title {
-      font-size: 19px;
+      font-size: 17px;
       font-weight: 750;
       letter-spacing: -0.025em;
       line-height: 1.2;
@@ -252,17 +268,20 @@
     }
 
     .hero-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
       margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .checkin-btn {
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 9px 14px;
-      border-radius: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
@@ -287,9 +306,9 @@
       display: none;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 14px;
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
     }
 
     .edit-drawer.open {
@@ -300,7 +319,7 @@
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .field-label {
@@ -317,13 +336,13 @@
     .goal-select {
       width: 100%;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--text);
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 10px;
+      border-radius: 9px;
+      padding: 6px 9px;
       outline: none;
     }
 
@@ -346,9 +365,28 @@
       gap: 6px;
     }
 
-    .swatch {
-      width: 22px;
+    .auto-swatch {
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
       height: 22px;
+      padding: 0 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .auto-swatch.selected {
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    .swatch {
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       border: 2px solid transparent;
       cursor: pointer;
@@ -372,7 +410,7 @@
       background: transparent;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 5px 9px;
+      padding: 4px 8px;
       cursor: pointer;
     }
 
@@ -386,9 +424,9 @@
     .week-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
     }
 
     .week-head {
@@ -398,7 +436,7 @@
       font-size: 11px;
       font-weight: 600;
       color: var(--muted);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .week-progress-val {
@@ -408,11 +446,11 @@
 
     .progress-track {
       width: 100%;
-      height: 6px;
+      height: 5px;
       background: var(--cell-empty);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .progress-fill {
@@ -426,7 +464,7 @@
     .week-days {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
+      gap: 5px;
     }
 
     .day-pill {
@@ -434,23 +472,23 @@
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--muted);
-      border-radius: 10px;
-      padding: 7px 0;
+      border-radius: 9px;
+      padding: 6px 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 1px;
       cursor: pointer;
       transition: all 0.16s ease;
     }
 
     .day-pill-lbl {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
     }
 
     .day-pill-num {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--text);
       font-variant-numeric: tabular-nums;
@@ -480,54 +518,54 @@
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 7px;
+      margin-bottom: 10px;
     }
 
     .stat-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 8px;
+      border-radius: 11px;
+      padding: 8px 6px;
       text-align: center;
     }
 
     .stat-val {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 750;
       letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
     }
 
     .stat-lbl {
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--muted);
-      margin-top: 2px;
+      margin-top: 1px;
     }
 
     /* Heatmap */
     .heatmap-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
+      border-radius: 12px;
+      padding: 10px;
     }
 
     .heatmap-months-row {
       display: grid;
-      grid-template-columns: 20px 1fr;
-      gap: 6px;
-      margin-bottom: 5px;
+      grid-template-columns: 16px 1fr;
+      gap: 5px;
+      margin-bottom: 4px;
     }
 
     .months-grid {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 4px;
+      gap: 3.5px;
     }
 
     .month-lbl {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 600;
       color: var(--muted);
       white-space: nowrap;
@@ -536,20 +574,20 @@
 
     .heatmap-body {
       display: grid;
-      grid-template-columns: 20px 1fr;
-      gap: 6px;
+      grid-template-columns: 16px 1fr;
+      gap: 5px;
       align-items: stretch;
     }
 
     .day-axis {
       display: grid;
       grid-template-rows: repeat(7, 1fr);
-      gap: 4px;
+      gap: 3.5px;
       align-items: center;
     }
 
     .day-axis span {
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 600;
       color: var(--muted);
       line-height: 1;
@@ -560,13 +598,13 @@
       grid-template-columns: repeat(12, minmax(0, 1fr));
       grid-template-rows: repeat(7, 1fr);
       grid-auto-flow: column;
-      gap: 4px;
+      gap: 3.5px;
     }
 
     .cell {
       width: 100%;
       aspect-ratio: 1 / 1;
-      border-radius: 4px;
+      border-radius: 3.5px;
       background: var(--cell-empty);
       border: none;
       padding: 0;
@@ -583,11 +621,11 @@
     }
 
     .cell.today {
-      box-shadow: inset 0 0 0 1.8px var(--text);
+      box-shadow: inset 0 0 0 1.6px var(--text);
     }
 
     .cell.active.today {
-      box-shadow: inset 0 0 0 1.8px var(--accent-text);
+      box-shadow: inset 0 0 0 1.6px var(--accent-text);
     }
 
     .cell.future {
@@ -597,11 +635,11 @@
     }
 
     .heatmap-meta {
-      margin-top: 10px;
+      margin-top: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--muted);
       gap: 8px;
     }
@@ -609,26 +647,26 @@
     .legend {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
     .mini-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 3px;
+      width: 9px;
+      height: 9px;
+      border-radius: 2.5px;
       display: inline-block;
     }
 
     /* Footer */
     .footer {
-      margin-top: 12px;
-      padding-top: 10px;
+      margin-top: 10px;
+      padding-top: 8px;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--muted);
     }
 
@@ -637,24 +675,32 @@
       color: var(--text);
     }
 
-    /* Compact mode */
+    /* Compact mode: fits cleanly inside Notion mobile embed (~300px) */
     .widget.compact {
-      padding: 14px;
+      padding: 12px;
     }
 
+    .widget.compact .topbar,
+    .widget.compact .tabs-wrap,
+    .widget.compact .hero {
+      margin-bottom: 8px;
+    }
+
+    .widget.compact .week-card,
     .widget.compact .stats,
     .widget.compact .heatmap-meta,
     .widget.compact .footer {
       display: none;
     }
 
-    .widget.compact .hero {
-      margin-bottom: 10px;
+    .widget.compact .heatmap-card {
+      padding: 8px 9px;
     }
 
-    .widget.compact .week-card {
-      margin-bottom: 10px;
-      padding: 10px;
+    .widget.compact .months-grid,
+    .widget.compact .day-axis,
+    .widget.compact .grid {
+      gap: 3px;
     }
   </style>
 </head>
@@ -663,7 +709,7 @@
     <div class="topbar">
       <div class="brand">
         <span class="brand-dot"></span>
-        <span class="brand-title">Life OS • Habits</span>
+        <span class="brand-title">Habits</span>
       </div>
       <div class="top-controls">
         <select id="theme-select" class="pill-select" aria-label="Theme">
@@ -677,12 +723,14 @@
       </div>
     </div>
 
-    <nav class="tabs" id="habit-tabs" aria-label="Habits"></nav>
+    <div class="tabs-wrap" id="tabs-wrap">
+      <nav class="tabs" id="habit-tabs" aria-label="Habits"></nav>
+    </div>
 
     <section class="hero">
       <div class="hero-info">
         <h1 class="hero-title" id="active-title">Deep Work</h1>
-        <p class="hero-sub" id="active-sub">Goal: 5 days/week</p>
+        <p class="hero-sub" id="active-sub">Weekly target: 5 days</p>
       </div>
       <button type="button" id="checkin-btn" class="checkin-btn">Check in Today</button>
     </section>
@@ -781,7 +829,6 @@
     const STORAGE_KEY = `life_os_habit_pro_v2_${INSTANCE_ID}`;
 
     const ACCENT_PALETTE = [
-      { id: "theme", color: null, label: "Match Theme" },
       { id: "terracotta", color: "#d97742", label: "Terracotta" },
       { id: "sage", color: "#2f7d57", label: "Sage" },
       { id: "ocean", color: "#3b82f6", label: "Ocean" },
@@ -853,9 +900,9 @@
     function getCalendarData() {
       const today = startOfDay(new Date());
       const todayKey = toDateKey(today);
-      const monIndex = (today.getDay() + 6) % 7; // Mon=0 .. Sun=6
+      const monIndex = (today.getDay() + 6) % 7;
       const thisMonday = addDays(today, -monIndex);
-      const gridStart = addDays(thisMonday, -11 * 7); // 12 weeks total
+      const gridStart = addDays(thisMonday, -11 * 7);
 
       const gridDays = [];
       for (let i = 0; i < 84; i++) {
@@ -907,7 +954,6 @@
       const todayKey = toDateKey(today);
       const yesterdayKey = toDateKey(addDays(today, -1));
 
-      // Current streak: keeps yesterday's streak alive until you log today
       let currentStreak = 0;
       let cursor = logSet.has(todayKey)
         ? today
@@ -920,7 +966,6 @@
         cursor = addDays(cursor, -1);
       }
 
-      // Best streak & 12-week completion rate
       let bestStreak = 0;
       let running = 0;
       let pastCount = 0;
@@ -944,12 +989,12 @@
       return { currentStreak, bestStreak, rate };
     }
 
-    // DOM refs
     const widgetEl = document.getElementById("widget");
     const themeSelect = document.getElementById("theme-select");
     const compactBtn = document.getElementById("compact-btn");
     const editBtn = document.getElementById("edit-btn");
     const editDrawer = document.getElementById("edit-drawer");
+    const tabsWrapEl = document.getElementById("tabs-wrap");
     const tabsEl = document.getElementById("habit-tabs");
     const activeTitleEl = document.getElementById("active-title");
     const activeSubEl = document.getElementById("active-sub");
@@ -965,6 +1010,11 @@
     const heatmapGridEl = document.getElementById("heatmap-grid");
     const cellInfoEl = document.getElementById("cell-info");
     const todaySummaryEl = document.getElementById("today-summary");
+
+    function updateTabsFade() {
+      const atEnd = tabsEl.scrollLeft + tabsEl.clientWidth >= tabsEl.scrollWidth - 4;
+      tabsWrapEl.classList.toggle("at-end", atEnd);
+    }
 
     function clearResetConfirm() {
       awaitingResetConfirm = false;
@@ -983,13 +1033,27 @@
 
     function renderSwatches(habit) {
       swatchesEl.innerHTML = "";
+
+      const autoBtn = document.createElement("button");
+      autoBtn.type = "button";
+      autoBtn.className = "auto-swatch";
+      autoBtn.textContent = "Auto";
+      autoBtn.title = "Match current theme";
+      if (!habit.color) autoBtn.classList.add("selected");
+      autoBtn.addEventListener("click", () => {
+        habit.color = null;
+        saveState();
+        render();
+      });
+      swatchesEl.appendChild(autoBtn);
+
       ACCENT_PALETTE.forEach((item) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "swatch";
         btn.title = item.label;
-        btn.style.background = item.color || "var(--accent)";
-        if ((habit.color || null) === item.color) {
+        btn.style.background = item.color;
+        if (habit.color === item.color) {
           btn.classList.add("selected");
         }
         btn.addEventListener("click", () => {
@@ -1006,7 +1070,6 @@
       const habit = getActiveHabit();
       const logSet = new Set(habit.logs);
 
-      // Theme & Compact
       document.documentElement.setAttribute("data-theme", state.theme);
       themeSelect.value = state.theme;
       widgetEl.classList.toggle("compact", state.compact);
@@ -1043,21 +1106,7 @@
         tabsEl.appendChild(btn);
       });
 
-      // Hero
-      const isTodayDone = logSet.has(todayKey);
-      activeTitleEl.textContent = habit.name;
-      activeSubEl.textContent = `Weekly target: ${habit.goal} ${habit.goal === 1 ? "day" : "days"}`;
-      checkinBtn.classList.toggle("done", isTodayDone);
-      checkinBtn.textContent = isTodayDone ? "Done Today ✓" : "Check in Today";
-
-      // Edit fields
-      if (document.activeElement !== editNameInput) {
-        editNameInput.value = habit.name;
-      }
-      editGoalSelect.value = String(habit.goal);
-      renderSwatches(habit);
-
-      // This week
+      // This week calculation
       let weekDoneCount = 0;
       weekDaysEl.innerHTML = "";
       weekDays.forEach((day) => {
@@ -1097,7 +1146,23 @@
       document.getElementById("stat-best").textContent = `${bestStreak}d`;
       document.getElementById("stat-rate").textContent = `${rate}%`;
 
-      // Month labels (12 columns)
+      // Hero (adapts subtitle in Compact mode so streak & weekly progress remain visible)
+      const isTodayDone = logSet.has(todayKey);
+      activeTitleEl.textContent = habit.name;
+      activeSubEl.textContent = state.compact
+        ? `${currentStreak}d streak • ${weekDoneCount}/${habit.goal} this wk • ${todayDoneTotal}/${state.habits.length} today`
+        : `Weekly target: ${habit.goal} ${habit.goal === 1 ? "day" : "days"}`;
+      checkinBtn.classList.toggle("done", isTodayDone);
+      checkinBtn.textContent = isTodayDone ? "Done ✓" : "Check in";
+
+      // Edit fields
+      if (document.activeElement !== editNameInput) {
+        editNameInput.value = habit.name;
+      }
+      editGoalSelect.value = String(habit.goal);
+      renderSwatches(habit);
+
+      // Month labels
       monthsGridEl.innerHTML = "";
       const colMonths = [];
       for (let col = 0; col < 12; col++) {
@@ -1141,11 +1206,13 @@
         heatmapGridEl.appendChild(btn);
       });
 
-      // Footer
       todaySummaryEl.textContent = `Today: ${todayDoneTotal}/${state.habits.length} done`;
+      requestAnimationFrame(updateTabsFade);
     }
 
-    // Events
+    tabsEl.addEventListener("scroll", updateTabsFade);
+    window.addEventListener("resize", updateTabsFade);
+
     themeSelect.addEventListener("change", (e) => {
       state.theme = e.target.value;
       saveState();
